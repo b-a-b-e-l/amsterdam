@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaanhof — Ámsterdam</title>
+  <meta name="description" content="Guía interactiva sobre la Zaanhof de Ámsterdam: historia, arquitectura y vida cotidiana de un conjunto de vivienda social de la Amsterdamse School.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ═══ BARRA DE PROGRESO ═══ -->
+  <div id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+    <div id="progress-fill"></div>
+  </div>
+
+  <!-- ═══ SELECTOR DE IDIOMA ═══ -->
+  <div id="lang-selector" role="navigation" aria-label="Selector de idioma">
+    <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+    <button class="lang-btn" data-lang="it" aria-pressed="false">IT</button>
+    <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <!-- ═══ BOTÓN PANTALLA COMPLETA ═══ -->
+  <button id="fullscreen-btn" aria-label="Pantalla completa" title="Modo presentación">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+    </svg>
+  </button>
+
+  <!-- ═══ CONTENEDOR PRINCIPAL ═══ -->
+  <div id="app-wrapper">
+
+    <!-- ═══ SIDEBAR DE NAVEGACIÓN ═══ -->
+    <aside id="sidebar" role="navigation" aria-label="Índice de secciones">
+      <button id="sidebar-toggle" aria-label="Colapsar menú" aria-expanded="true">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div id="sidebar-inner">
+        <div id="sidebar-brand">
+          <a href="index.html" id="home-link" aria-label="Volver al inicio">← Inicio</a>
+          <div id="sidebar-brand-text">Zaanhof</div>
+          <div id="sidebar-brand-sub">Amsterdam · 1917–1928</div>
+        </div>
+        <nav id="nav-list" aria-label="Secciones"></nav>
+      </div>
+    </aside>
+
+    <!-- ═══ CONTENIDO PRINCIPAL ═══ -->
+    <main id="main-content">
+      <div id="section-wrapper">
+        <!-- Las secciones se inyectan aquí por JavaScript -->
+      </div>
+
+      <!-- ═══ NAVEGACIÓN INFERIOR ═══ -->
+      <nav id="bottom-nav" aria-label="Anterior y siguiente sección">
+        <button id="btn-prev" class="nav-btn" aria-label="Sección anterior">
+          <span class="nav-arrow" aria-hidden="true">←</span>
+          <span id="btn-prev-label">Anterior</span>
+        </button>
+
+        <div id="section-counter" aria-live="polite">
+          <span id="count-current">1</span>
+          <span class="count-sep" aria-hidden="true">/</span>
+          <span id="count-total">22</span>
+        </div>
+
+        <button id="btn-next" class="nav-btn" aria-label="Sección siguiente">
+          <span id="btn-next-label">Siguiente</span>
+          <span class="nav-arrow" aria-hidden="true">→</span>
+        </button>
+      </nav>
+    </main>
+
+  </div><!-- /#app-wrapper -->
+
+  <!-- ═══ LIGHTBOX ═══ -->
+  <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <div id="lightbox-overlay" tabindex="-1"></div>
+    <div id="lightbox-panel">
+      <button id="lightbox-close" aria-label="Cerrar imagen">✕</button>
+      <figure id="lightbox-figure">
+        <img id="lightbox-img" src="" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="sections_1-6.js"></script>
+  <script src="sections_7-12.js"></script>
+  <script src="sections_13-18.js"></script>
+  <script src="sections_19-22.js"></script>
+</body>
+</html>
