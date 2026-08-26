@@ -153,6 +153,8 @@ registerSection(12, (lang) => {
 
 /* ── SECCIÓN 13 — El Suelo Manda ────────────────────────────── */
 registerSection(13, (lang) => {
+  const isEN = lang === 'en';
+  const isIT = lang === 'it';
   const t = {
     es: {
       act: 'Propiedad y Poder', num: 'Sección 14',
