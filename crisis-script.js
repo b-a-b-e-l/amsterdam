@@ -24,6 +24,8 @@ const UI = {
     imgSearchLabel: 'Buscar en:',
     close: 'Cerrar',
     home: '← Inicio',
+    brandText: 'Crisis · Vivienda',
+    brandSub: 'Ámsterdam · 1901–2026',
   },
   it: {
     prev: 'Precedente', next: 'Successivo',
@@ -34,6 +36,8 @@ const UI = {
     imgSearchLabel: 'Cerca in:',
     close: 'Chiudi',
     home: '← Inizio',
+    brandText: 'Crisi degli Alloggi',
+    brandSub: 'Amsterdam · 1901–2026',
   },
   en: {
     prev: 'Previous', next: 'Next',
@@ -44,6 +48,8 @@ const UI = {
     imgSearchLabel: 'Search in:',
     close: 'Close',
     home: '← Home',
+    brandText: 'Housing Crisis',
+    brandSub: 'Amsterdam · 1901–2026',
   },
 };
 
@@ -386,6 +392,13 @@ function toggleSidebar() {
 function setLang(lang) {
   if (!['es', 'it', 'en'].includes(lang)) return;
   state.lang = lang;
+  localStorage.setItem('amsterdam-lang', lang);
+
+  const ui = UI[lang];
+  const brandText = document.getElementById('sidebar-brand-text');
+  const brandSub  = document.getElementById('sidebar-brand-sub');
+  if (brandText) brandText.textContent = ui.brandText;
+  if (brandSub)  brandSub.textContent  = ui.brandSub;
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     const active = btn.dataset.lang === lang;
@@ -492,6 +505,9 @@ function init() {
 
   buildSidebar();
   goTo(0);
+
+  const savedLang = localStorage.getItem('amsterdam-lang');
+  if (savedLang && ['es', 'it', 'en'].includes(savedLang)) setLang(savedLang);
 
   document.getElementById('btn-prev').addEventListener('click', () => goTo(state.current - 1));
   document.getElementById('btn-next').addEventListener('click', () => goTo(state.current + 1));

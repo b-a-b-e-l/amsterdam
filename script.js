@@ -25,6 +25,7 @@ const UI = {
     fullscreenOff: 'Salir de presentación',
     sectionOf: 'de',
     actLabels: ['Introducción', 'Lenguaje arquitectónico', 'La Zaanhof en detalle', 'Legado'],
+    actShort:  ['Intro', 'Estilo', 'Zaanhof', 'Legado'],
     imgAddPrefix: 'Agregar imagen:',
     imgSearchLabel: 'Buscar en:',
     close: 'Cerrar',
@@ -36,6 +37,7 @@ const UI = {
     fullscreenOff: 'Esci dalla presentazione',
     sectionOf: 'di',
     actLabels: ['Introduzione', 'Linguaggio architettonico', 'Lo Zaanhof in dettaglio', 'Eredità'],
+    actShort:  ['Intro', 'Stile', 'Zaanhof', 'Eredità'],
     imgAddPrefix: 'Aggiungere immagine:',
     imgSearchLabel: 'Cerca in:',
     close: 'Chiudi',
@@ -47,6 +49,7 @@ const UI = {
     fullscreenOff: 'Exit presentation',
     sectionOf: 'of',
     actLabels: ['Introduction', 'Architectural Language', 'The Zaanhof in Detail', 'Legacy'],
+    actShort:  ['Intro', 'Style', 'Zaanhof', 'Legacy'],
     imgAddPrefix: 'Add image:',
     imgSearchLabel: 'Search in:',
     close: 'Close',
@@ -59,7 +62,7 @@ const UI = {
 ─────────────────────────────────────────────────────────────── */
 const IMAGES = {
   // Contexto
-  'zaanhof-aerial':         'images/Vista aérea del conjunto Zaanhof.jpg',
+  'zaanhof-aerial':         'images/zaanhof-aerial.jpg',
   'zaanhof-zaanstraat':     'images/Zaanhof Zaanstraat.webp',
   'jordaan-1900':           'images/Jordaan 1900.jpg',
   'amsterdam-1895':         'images/amsterdam 1895.jpg',
@@ -76,8 +79,8 @@ const IMAGES = {
   'zaanhof-antique':        'images/zaanhof antique.jpg',
   'zaanhof-old-facade':     'images/zaanhof old.jpg',
   'zaanhof-planos':         'images/zaanhof planos.jpg',
-  'zaanhof-ingang':         'images/Zaanhof ingang .webp',
-  'zaanhof-binnentuin':     'images/Zaanhof binnentuin.JPG',
+  'zaanhof-ingang':         'images/zaanhof-ingang.webp',
+  'zaanhof-binnentuin':     'images/zaanhof-binnentuin.jpg',
   'zaanhof-monument':       'images/Zaanhof oorlogsmonument.jpg',
   'amsterdam-hongerwinter': 'images/Amsterdam hongerwinter.jpg',
   'zaanhof-renovatie':      'images/Zaanhof renovatie.jpg',
@@ -100,8 +103,8 @@ function img(key, captionText, height = '260px') {
   if (src) {
     return `
       <figure class="img-figure">
-        <div class="img-wrapper" style="max-height:${height};overflow:hidden">
-          <img src="${src}" alt="${captionText || ''}" loading="lazy" style="width:100%;height:${height};object-fit:cover;cursor:zoom-in">
+        <div class="img-wrapper">
+          <img src="${src}" alt="${captionText || ''}" loading="lazy" style="width:100%;max-height:${height};object-fit:contain;cursor:zoom-in">
         </div>
         ${captionText ? `<figcaption>${captionText}</figcaption>` : ''}
       </figure>`;
@@ -221,6 +224,7 @@ const NAV_DATA = {
     { act: 3, title: 'La Zaanhof hoy' },
     { act: 3, title: 'Galería de imágenes y mapas' },
     { act: 3, title: 'Créditos y fuentes' },
+    { act: 3, title: 'Cómo llegar' },
   ],
   it: [
     { act: 0, title: 'Una città ideale nascosta' },
@@ -245,6 +249,7 @@ const NAV_DATA = {
     { act: 3, title: 'Lo Zaanhof oggi' },
     { act: 3, title: 'Galleria di immagini e mappe' },
     { act: 3, title: 'Crediti e fonti' },
+    { act: 3, title: 'Come arrivare' },
   ],
   en: [
     { act: 0, title: 'An Ideal City Within a City' },
@@ -269,6 +274,7 @@ const NAV_DATA = {
     { act: 3, title: 'The Zaanhof Today' },
     { act: 3, title: 'Gallery of Images and Maps' },
     { act: 3, title: 'Credits and Sources' },
+    { act: 3, title: 'How to Get There' },
   ],
 };
 
@@ -278,7 +284,7 @@ const NAV_DATA = {
    Se define en los archivos de partes 2-5 y se registra con
    registerSection(index, renderFn).
 ─────────────────────────────────────────────────────────────── */
-const SECTIONS = new Array(22).fill(null);
+const SECTIONS = new Array(23).fill(null);
 
 function registerSection(index, renderFn) {
   SECTIONS[index] = { render: renderFn };
@@ -301,6 +307,8 @@ function renderSection(index) {
     section = document.createElement('div');
     section.className = 'section';
     section.dataset.section = index;
+    const navItem = NAV_DATA[state.lang][index];
+    if (navItem) section.dataset.act = navItem.act;
     wrapper.appendChild(section);
   }
 
@@ -353,6 +361,7 @@ function goTo(index) {
 
 function updateNav() {
   const ui = UI[state.lang];
+  const navData = NAV_DATA[state.lang];
   const total = SECTIONS.length;
   const cur = state.current;
 
@@ -362,6 +371,7 @@ function updateNav() {
   const lblNext = document.getElementById('btn-next-label');
   const countCur = document.getElementById('count-current');
   const countTot = document.getElementById('count-total');
+  const sectionLabel = document.getElementById('section-label');
 
   if (lblPrev) lblPrev.textContent = ui.prev;
   if (lblNext) lblNext.textContent = ui.next;
@@ -369,6 +379,7 @@ function updateNav() {
   if (btnNext) btnNext.disabled = cur === total - 1;
   if (countCur) countCur.textContent = cur + 1;
   if (countTot) countTot.textContent = total;
+  if (sectionLabel && navData[cur]) sectionLabel.textContent = navData[cur].title;
 }
 
 function updateProgress() {
@@ -386,19 +397,22 @@ function buildSidebar() {
   if (!navList) return;
 
   const navData = NAV_DATA[state.lang];
-  const actLabels = UI[state.lang].actLabels;
+  const actShort = UI[state.lang].actShort;
   let lastAct = -1;
   let html = '';
 
   navData.forEach((item, i) => {
     if (item.act !== lastAct) {
-      html += `<div class="nav-act-label">${actLabels[item.act]}</div>`;
+      html += `<div class="nav-act-sep" data-act="${item.act}">
+        <span class="nav-act-sep-label">${actShort[item.act]}</span>
+      </div>`;
       lastAct = item.act;
     }
     const active = i === state.current ? ' active' : '';
     html += `
       <div class="nav-item${active}" data-index="${i}" role="button" tabindex="0" aria-label="Ir a sección ${i + 1}: ${item.title}">
         <span class="nav-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="nav-dot" data-act="${item.act}"></span>
         <span class="nav-title">${item.title}</span>
       </div>`;
   });
@@ -431,15 +445,12 @@ function updateSidebar() {
 
 function toggleSidebar() {
   const sidebar = document.getElementById('sidebar');
-  const body = document.body;
-  if (window.innerWidth <= 900) {
-    body.classList.toggle('sidebar-open');
-    sidebar.classList.toggle('collapsed', !body.classList.contains('sidebar-open'));
-  } else {
-    body.classList.toggle('sidebar-collapsed');
-    sidebar.classList.toggle('collapsed', body.classList.contains('sidebar-collapsed'));
-  }
-  state.sidebarOpen = !sidebar.classList.contains('collapsed');
+  const btn = document.getElementById('sidebar-toggle');
+  const isOpen = !sidebar.classList.contains('collapsed');
+  sidebar.classList.toggle('collapsed', isOpen);
+  document.body.classList.toggle('sidebar-open', !isOpen);
+  state.sidebarOpen = !isOpen;
+  if (btn) btn.setAttribute('aria-expanded', String(!isOpen));
 }
 
 /* ───────────────────────────────────────────────────────────────
@@ -448,6 +459,7 @@ function toggleSidebar() {
 function setLang(lang) {
   if (!['es', 'it', 'en'].includes(lang)) return;
   state.lang = lang;
+  localStorage.setItem('amsterdam-lang', lang);
 
   // Actualizar botones de idioma
   document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -563,18 +575,17 @@ function handleKeyboard(e) {
    INIT
 ─────────────────────────────────────────────────────────────── */
 function init() {
-  // Sidebar inicial
+  // Sidebar cerrado por defecto en todos los tamaños
   const sidebar = document.getElementById('sidebar');
-  if (window.innerWidth <= 900) {
-    sidebar.classList.add('collapsed');
-    state.sidebarOpen = false;
-  }
+  sidebar.classList.add('collapsed');
+  state.sidebarOpen = false;
 
   // Construir sidebar
   buildSidebar();
-
-  // Renderizar sección inicial
   goTo(0);
+
+  const savedLang = localStorage.getItem('amsterdam-lang');
+  if (savedLang && ['es', 'it', 'en'].includes(savedLang)) setLang(savedLang);
 
   // Botones de navegación
   document.getElementById('btn-prev').addEventListener('click', () => goTo(state.current - 1));

@@ -434,3 +434,94 @@ registerSection(21, (lang) => {
       </div>
     </div>`;
 });
+
+registerSection(22, (lang) => {
+  const t = {
+    es: {
+      act: 'Legado', num: 'Sección 23',
+      title: 'Cómo llegar',
+      subtitle: 'Zaanhof · Zaanstraat · Ámsterdam-Oeste',
+      address: 'Zaanstraat, 1013 EJ Ámsterdam',
+      transport: [
+        { icon: '🚊', label: 'Tranvía 3', detail: 'Parada Spaarndammerbuurt — 2 min a pie' },
+        { icon: '🚌', label: 'Bus 21, 48', detail: 'Parada Van Hallstraat — 5 min a pie' },
+        { icon: '🚲', label: 'Bicicleta', detail: 'Desde Centraal: 15 min por Haarlemmer Houttuinen' },
+      ],
+      mapNote: 'El patio interior es accesible desde Zaanstraat (entrada principal norte) y desde varias entradas secundarias.',
+      openBtn: 'Abrir en Google Maps',
+    },
+    it: {
+      act: 'Eredità', num: 'Sezione 23',
+      title: 'Come arrivare',
+      subtitle: 'Zaanhof · Zaanstraat · Amsterdam-Ovest',
+      address: 'Zaanstraat, 1013 EJ Amsterdam',
+      transport: [
+        { icon: '🚊', label: 'Tram 3', detail: 'Fermata Spaarndammerbuurt — 2 min a piedi' },
+        { icon: '🚌', label: 'Bus 21, 48', detail: 'Fermata Van Hallstraat — 5 min a piedi' },
+        { icon: '🚲', label: 'Bicicletta', detail: 'Da Centraal: 15 min lungo Haarlemmer Houttuinen' },
+      ],
+      mapNote: 'Il cortile interno è accessibile da Zaanstraat (ingresso principale nord) e da diversi ingressi secondari.',
+      openBtn: 'Apri in Google Maps',
+    },
+    en: {
+      act: 'Legacy', num: 'Section 23',
+      title: 'How to Get There',
+      subtitle: 'Zaanhof · Zaanstraat · Amsterdam-West',
+      address: 'Zaanstraat, 1013 EJ Amsterdam',
+      transport: [
+        { icon: '🚊', label: 'Tram 3', detail: 'Stop Spaarndammerbuurt — 2 min walk' },
+        { icon: '🚌', label: 'Bus 21, 48', detail: 'Stop Van Hallstraat — 5 min walk' },
+        { icon: '🚲', label: 'Bicycle', detail: 'From Centraal: 15 min via Haarlemmer Houttuinen' },
+      ],
+      mapNote: 'The inner courtyard is accessible from Zaanstraat (main north entrance) and several secondary entrances.',
+      openBtn: 'Open in Google Maps',
+    },
+  }[lang];
+
+  return `
+    <div class="section-hero">
+      <div class="section-hero-inner">
+        <div class="section-act">${t.act}</div>
+        <div class="section-number">${t.num}</div>
+        <h1 class="section-title">${t.title}</h1>
+        <p class="section-subtitle">${t.subtitle}</p>
+        ${sectionOrnament()}
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="content-grid content-grid-2">
+
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="source-note" style="display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-weight:600">${t.address}</div>
+            ${t.transport.map(tr => `
+              <div style="display:flex;gap:14px;align-items:flex-start">
+                <span style="font-size:1.4rem;line-height:1;flex-shrink:0">${tr.icon}</span>
+                <div>
+                  <div style="font-weight:600;color:var(--text-main);font-size:.9rem">${tr.label}</div>
+                  <div style="font-size:.82rem;color:var(--text-muted);line-height:1.5">${tr.detail}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+          <p class="text-block" style="font-size:.88rem;color:var(--text-muted);line-height:1.7">${t.mapNote}</p>
+          <a href="https://maps.app.goo.gl/1amh3tJKuzuAVQwW8" target="_blank" rel="noopener"
+             style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--terracotta);color:#fff;text-decoration:none;border-radius:4px;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;width:fit-content;transition:opacity .2s">
+            <span>📍</span> ${t.openBtn}
+          </a>
+        </div>
+
+        <div style="border-radius:4px;overflow:hidden;box-shadow:var(--shadow-md)">
+          <iframe
+            src="https://maps.google.com/maps?q=Zaanhof+Zaanstraat+Amsterdam&output=embed&z=17"
+            width="100%"
+            height="380"
+            style="border:0;display:block"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>`;
+});
