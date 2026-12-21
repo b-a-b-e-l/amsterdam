@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ámsterdam · Vivienda y Urbanismo</title>
+  <meta name="description" content="Dos miradas sobre la vivienda en Ámsterdam: la utopía de ladrillo del Zaanhof y la crisis de vivienda contemporánea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <!-- ═══ SELECTOR DE IDIOMA — PANTALLA INICIAL ═══ -->
+  <div id="lang-picker">
+    <div class="lp-inner">
+      <div class="lp-title">Ámsterdam</div>
+      <div class="lp-ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+      <p class="lp-hint">Elige idioma · Scegli lingua · Choose language</p>
+      <div class="lp-buttons">
+        <button class="lp-btn" data-lang="es">
+          <span class="lp-btn-flag">🇪🇸</span>
+          <span class="lp-btn-label">Español</span>
+        </button>
+        <button class="lp-btn" data-lang="it">
+          <span class="lp-btn-flag">🇮🇹</span>
+          <span class="lp-btn-label">Italiano</span>
+        </button>
+        <button class="lp-btn" data-lang="en">
+          <span class="lp-btn-flag">🇬🇧</span>
+          <span class="lp-btn-label">English</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SELECTOR ESQUINA ═══ -->
+  <div id="home-lang-switcher">
+    <button class="hlb" data-lang="es">🇪🇸</button>
+    <button class="hlb" data-lang="it">🇮🇹</button>
+    <button class="hlb" data-lang="en">🇬🇧</button>
+  </div>
+
+  <div class="home-wrapper">
+
+    <header class="home-header">
+      <div class="home-header-ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+      <h1 class="home-title">Ámsterdam</h1>
+      <p class="home-subtitle" id="txt-subtitle"></p>
+      <div class="home-header-ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line"></div>
+      </div>
+    </header>
+
+    <main class="home-cards" role="main">
+
+      <a href="zaanhof.html" class="home-card home-card--zaanhof" id="card-zaanhof">
+        <div class="home-card-accent"></div>
+        <div class="home-card-inner">
+          <div class="home-card-tag">1917 — 1928</div>
+          <h2 class="home-card-title">Zaanhof</h2>
+          <p class="home-card-lead" id="txt-z-lead"></p>
+          <p class="home-card-desc" id="txt-z-desc"></p>
+          <div class="home-card-facts">
+            <div class="home-card-fact">
+              <span class="fact-val">223</span>
+              <span class="fact-lbl" id="txt-z-f1"></span>
+            </div>
+            <div class="home-card-fact">
+              <span class="fact-val">~200m</span>
+              <span class="fact-lbl" id="txt-z-f2"></span>
+            </div>
+            <div class="home-card-fact">
+              <span class="fact-val">22</span>
+              <span class="fact-lbl" id="txt-z-f3"></span>
+            </div>
+          </div>
+          <div class="home-card-cta">
+            <span id="txt-cta-z"></span>
+            <span class="cta-arrow">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="crisis.html" class="home-card home-card--crisis" id="card-crisis">
+        <div class="home-card-accent home-card-accent--crisis"></div>
+        <div class="home-card-inner">
+          <div class="home-card-tag home-card-tag--crisis">1901 — 2026</div>
+          <h2 class="home-card-title" id="txt-c-title"></h2>
+          <p class="home-card-lead home-card-lead--crisis" id="txt-c-lead"></p>
+          <p class="home-card-desc" id="txt-c-desc"></p>
+          <div class="home-card-facts">
+            <div class="home-card-fact">
+              <span class="fact-val">10+</span>
+              <span class="fact-lbl" id="txt-c-f1"></span>
+            </div>
+            <div class="home-card-fact">
+              <span class="fact-val">€700k</span>
+              <span class="fact-lbl" id="txt-c-f2"></span>
+            </div>
+            <div class="home-card-fact">
+              <span class="fact-val">15</span>
+              <span class="fact-lbl" id="txt-c-f3"></span>
+            </div>
+          </div>
+          <div class="home-card-cta home-card-cta--crisis">
+            <span id="txt-cta-c"></span>
+            <span class="cta-arrow">→</span>
+          </div>
+        </div>
+      </a>
+
+    </main>
+
+    <footer class="home-footer">
+      <p id="txt-footer"></p>
+    </footer>
+
+  </div>
+
+  <script>
+    const T = {
+      es: {
+        subtitle:  'Vivienda &amp; Urbanismo',
+        zLead:     'La utopía de ladrillo',
+        zDesc:     'Un conjunto de vivienda social de la Amsterdamse School que desafía la idea de que la arquitectura para trabajadores es arquitectura menor. 223 viviendas. Un patio de 200 metros. Un mundo completo en una manzana.',
+        zF1: 'viviendas', zF2: 'patio interior', zF3: 'secciones',
+        cTitle:    'Crisis de Vivienda',
+        cLead:     'De líder mundial a desastre europeo',
+        cDesc:     'Cómo Ámsterdam pasó del 40% de vivienda asequible a listas de espera de 10 años, precios de €700.000 y un mercado roto. Historia, leyes, comparativas y futuro.',
+        cF1: 'años espera', cF2: 'precio medio', cF3: 'secciones',
+        cta:       'Explorar',
+        footer:    'Disponible en <strong>ES</strong> · <strong>IT</strong> · <strong>EN</strong>',
+        ariaZ:     'Zaanhof: la utopía de ladrillo',
+        ariaC:     'Crisis de Vivienda en Ámsterdam',
+      },
+      it: {
+        subtitle:  'Abitazione &amp; Urbanistica',
+        zLead:     "L'utopia di mattoni",
+        zDesc:     "Un complesso di edilizia sociale dell'Amsterdamse School che sfida l'idea che l'architettura per i lavoratori sia architettura minore. 223 alloggi. Un cortile di 200 metri. Un mondo completo in un isolato.",
+        zF1: 'abitazioni', zF2: 'cortile interno', zF3: 'sezioni',
+        cTitle:    'Crisi degli Alloggi',
+        cLead:     'Da leader mondiale a disastro europeo',
+        cDesc:     "Come Amsterdam è passata dal 40% di alloggi accessibili a liste d'attesa di 10 anni, prezzi di €700.000 e un mercato rotto. Storia, leggi, confronti e futuro.",
+        cF1: "anni d'attesa", cF2: 'prezzo medio', cF3: 'sezioni',
+        cta:       'Esplora',
+        footer:    'Disponibile in <strong>ES</strong> · <strong>IT</strong> · <strong>EN</strong>',
+        ariaZ:     "Zaanhof: l'utopia di mattoni",
+        ariaC:     'Crisi degli Alloggi ad Amsterdam',
+      },
+      en: {
+        subtitle:  'Housing &amp; Urban Planning',
+        zLead:     'The Brick Utopia',
+        zDesc:     'A social housing complex of the Amsterdamse School that challenges the idea that architecture for workers is lesser architecture. 223 homes. A 200-metre courtyard. A complete world in one city block.',
+        zF1: 'homes', zF2: 'inner courtyard', zF3: 'sections',
+        cTitle:    'Housing Crisis',
+        cLead:     'From world leader to European disaster',
+        cDesc:     'How Amsterdam went from 40% affordable housing to 10-year waiting lists, €700,000 prices and a broken market. History, laws, comparisons and the future.',
+        cF1: 'years waiting', cF2: 'avg price', cF3: 'sections',
+        cta:       'Explore',
+        footer:    'Available in <strong>ES</strong> · <strong>IT</strong> · <strong>EN</strong>',
+        ariaZ:     'Zaanhof: the brick utopia',
+        ariaC:     'Amsterdam Housing Crisis',
+      },
+    };
+
+    function applyLang(lang) {
+      const t = T[lang];
+      if (!t) return;
+      document.documentElement.lang = lang;
+      document.getElementById('txt-subtitle').innerHTML  = t.subtitle;
+      document.getElementById('txt-z-lead').textContent  = t.zLead;
+      document.getElementById('txt-z-desc').textContent  = t.zDesc;
+      document.getElementById('txt-z-f1').textContent    = t.zF1;
+      document.getElementById('txt-z-f2').textContent    = t.zF2;
+      document.getElementById('txt-z-f3').textContent    = t.zF3;
+      document.getElementById('txt-c-title').textContent = t.cTitle;
+      document.getElementById('txt-c-lead').textContent  = t.cLead;
+      document.getElementById('txt-c-desc').textContent  = t.cDesc;
+      document.getElementById('txt-c-f1').textContent    = t.cF1;
+      document.getElementById('txt-c-f2').textContent    = t.cF2;
+      document.getElementById('txt-c-f3').textContent    = t.cF3;
+      document.getElementById('txt-cta-z').textContent   = t.cta;
+      document.getElementById('txt-cta-c').textContent   = t.cta;
+      document.getElementById('txt-footer').innerHTML    = t.footer;
+      document.getElementById('card-zaanhof').setAttribute('aria-label', t.ariaZ);
+      document.getElementById('card-crisis').setAttribute('aria-label', t.ariaC);
+      document.querySelectorAll('.hlb').forEach(b =>
+        b.classList.toggle('active', b.dataset.lang === lang));
+      localStorage.setItem('amsterdam-lang', lang);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const picker  = document.getElementById('lang-picker');
+      const saved   = localStorage.getItem('amsterdam-lang');
+
+      if (saved && T[saved]) {
+        picker.style.display = 'none';
+        applyLang(saved);
+      } else {
+        applyLang('es');
+      }
+
+      document.querySelectorAll('.lp-btn').forEach(btn =>
+        btn.addEventListener('click', () => {
+          picker.style.display = 'none';
+          applyLang(btn.dataset.lang);
+        }));
+
+      document.querySelectorAll('.hlb').forEach(btn =>
+        btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
+    });
+  </script>
+
+</body>
+</html>
